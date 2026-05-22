@@ -1,0 +1,115 @@
+.footer {
+  background: var(--gray-900);
+  color: rgba(255,255,255,.75);
+}
+
+.footer-inner {
+  display: grid;
+  grid-template-columns: 2fr 1fr 2fr;
+  gap: 64px;
+  padding: 72px 24px 48px;
+}
+
+.footer-brand {
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.2rem;
+    color: var(--white);
+    margin-bottom: 16px;
+    i { color: var(--primary-light); font-size: 1.4rem; }
+    strong { color: var(--primary-light); }
+  }
+
+  p { font-size: .9rem; line-height: 1.7; margin-bottom: 24px; }
+}
+
+.social-links {
+  display: flex;
+  gap: 12px;
+
+  a {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255,255,255,.7);
+    font-size: .9rem;
+    transition: var(--transition);
+
+    &:hover { background: var(--primary); color: var(--white); transform: translateY(-3px); }
+  }
+}
+
+.footer-links {
+  h4 {
+    color: var(--white);
+    font-size: .95rem;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+
+  ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  li a {
+    font-size: .88rem;
+    color: rgba(255,255,255,.6);
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    &:hover { color: var(--primary-light); padding-left: 4px; }
+  }
+}
+
+.footer-contact {
+  h4 {
+    color: var(--white);
+    font-size: .95rem;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: .88rem;
+
+  i {
+    color: var(--primary-light);
+    margin-top: 3px;
+    flex-shrink: 0;
+    width: 16px;
+  }
+
+  a { color: rgba(255,255,255,.75); transition: var(--transition); &:hover { color: var(--primary-light); } }
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,.08);
+  padding: 20px 24px;
+  text-align: center;
+  font-size: .82rem;
+  color: rgba(255,255,255,.4);
+}
+
+@media (max-width: 900px) {
+  .footer-inner { grid-template-columns: 1fr 1fr; gap: 40px; }
+  .footer-brand { grid-column: 1 / -1; }
+}
+@media (max-width: 560px) {
+  .footer-inner { grid-template-columns: 1fr; gap: 32px; padding: 48px 24px 32px; }
+}

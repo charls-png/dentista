@@ -1,0 +1,112 @@
+<section class="testimonials-section" id="testimonios">
+  <div class="container">
+    <div class="section-header">
+      <span class="badge">Lo que dicen</span>
+      <h2>Testimonios de Pacientes</h2>
+      <p>Más de 3,500 sonrisas transformadas. Lee las experiencias reales.</p>
+    </div>
+
+    <!-- Slider -->
+    <div class="slider-wrapper">
+      <div class="slider">
+        <div class="slides" [style.transform]="'translateX(-' + activeIndex() * 100 + '%)'">
+          @for (t of testimonials(); track t.name + $index) {
+            <div class="slide">
+              <div class="testimonial-card">
+                <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
+                <p class="testimonial-text">{{ t.text }}</p>
+                <div class="stars">
+                  @for (s of getStars(t.rating); track $index) {
+                    <i class="fas fa-star"></i>
+                  }
+                </div>
+                <div class="author">
+                  <img [src]="t.avatar" [alt]="t.name" />
+                  <div>
+                    <strong>{{ t.name }}</strong>
+                    <span>{{ t.service }}</span>
+                    @if (t.isUserAdded) {
+                      <span class="user-badge">Verificado</span>
+                    }
+                  </div>
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+
+      <button class="nav-btn prev" (click)="prev()">
+        <i class="fas fa-chevron-left"></i>
+      </button>
+      <button class="nav-btn next" (click)="next()">
+        <i class="fas fa-chevron-right"></i>
+      </button>
+
+      <div class="dots">
+        @for (t of testimonials(); track $index) {
+          <button
+            class="dot"
+            [class.active]="activeIndex() === $index"
+            (click)="activeIndex.set($index)"
+          ></button>
+        }
+      </div>
+    </div>
+
+    <!-- Add testimonial -->
+    <div class="add-testimonial-area">
+      @if (!showForm()) {
+        <button class="btn-add" (click)="showForm.set(true)">
+          <i class="fas fa-pen-to-square"></i> Comparte tu experiencia
+        </button>
+      }
+
+      @if (showForm() && !formSubmitted()) {
+        <form class="testimonial-form" (ngSubmit)="submitTestimonial()">
+          <h3>Tu experiencia importa</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Tu nombre</label>
+              <input type="text" [(ngModel)]="newTestimonial.name" name="name" placeholder="Ej. Juan Pérez" required />
+            </div>
+            <div class="form-group">
+              <label>Servicio recibido</label>
+              <input type="text" [(ngModel)]="newTestimonial.service" name="service" placeholder="Ej. Blanqueamiento" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Tu reseña</label>
+            <textarea [(ngModel)]="newTestimonial.text" name="text" rows="3" placeholder="Cuéntanos tu experiencia..." required></textarea>
+          </div>
+          <div class="rating-selector">
+            <label>Calificación</label>
+            <div class="stars-input">
+              @for (i of [1,2,3,4,5]; track i) {
+                <i
+                  class="fas fa-star"
+                  [class.active]="i <= newTestimonial.rating"
+                  (click)="setRating(i)"
+                ></i>
+              }
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-outline" (click)="showForm.set(false)">Cancelar</button>
+            <button type="submit" class="btn btn-primary">
+              <i class="fas fa-paper-plane"></i> Enviar reseña
+            </button>
+          </div>
+        </form>
+      }
+
+      @if (formSubmitted()) {
+        <div class="success-msg">
+          <i class="fas fa-check-circle"></i>
+          <p>¡Gracias por tu reseña! Se ha publicado exitosamente.</p>
+        </div>
+      }
+    </div>
+
+  </div>
+</section>

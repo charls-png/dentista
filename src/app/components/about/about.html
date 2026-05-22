@@ -1,0 +1,60 @@
+<section class="about-section" id="nosotros">
+  <div class="container">
+    <div class="about-grid">
+
+      <div class="about-images">
+        <div class="img-main">
+          <img
+            src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=480&h=580&fit=crop&crop=faces"
+            alt="Dra. Sofía Ramírez"
+          />
+        </div>
+        <div class="img-secondary">
+          <img
+            src="https://images.unsplash.com/photo-1629909615184-74f495363b67?w=280&h=320&fit=crop"
+            alt="Consultorio dental moderno"
+          />
+        </div>
+        <div class="experience-badge">
+          <span class="exp-number">12+</span>
+          <span class="exp-text">Años de<br>experiencia</span>
+        </div>
+      </div>
+
+      <div class="about-content">
+        <span class="badge">Sobre mí</span>
+        <h2>Dra. Sofía Ramírez</h2>
+        <p class="subtitle">Especialista en Implantología y Ortodoncia</p>
+        <p class="bio">
+          Me apasiona devolver la confianza y la salud bucal a mis pacientes. Con más de 12 años
+          de experiencia, he atendido a más de 3,500 personas con dedicación y amor por mi profesión.
+          Mi enfoque combina técnicas modernas con un trato cercano y humano.
+        </p>
+
+        <div class="credentials">
+          @for (cred of credentials; track cred.text) {
+            <div class="cred-item">
+              <i [class]="cred.icon"></i>
+              <span>{{ cred.text }}</span>
+            </div>
+          }
+        </div>
+
+        <div class="values-grid">
+          @for (val of values; track val.title) {
+            <div class="value-card">
+              <i [class]="val.icon"></i>
+              <h4>{{ val.title }}</h4>
+              <p>{{ val.desc }}</p>
+            </div>
+          }
+        </div>
+
+        <button class="btn btn-primary" (click)="scrollToCita()">
+          <i class="fas fa-calendar-plus"></i> Agenda tu cita
+        </button>
+      </div>
+
+    </div>
+  </div>
+</section>

@@ -1,0 +1,49 @@
+<section class="services-section" id="servicios">
+  <div class="container">
+    <div class="section-header">
+      <span class="badge">Lo que ofrecemos</span>
+      <h2>Nuestros Servicios</h2>
+      <p>Tratamientos de calidad con tecnología de punta para cada necesidad dental</p>
+    </div>
+
+    <div class="services-grid">
+      @for (service of services; track service.title; let i = $index) {
+        <div
+          class="service-card"
+          [class.active]="activeIndex() === i"
+          (click)="toggleCard(i)"
+        >
+          <div class="card-icon" [style.background]="service.color + '15'">
+            <i [class]="service.icon" [style.color]="service.color"></i>
+          </div>
+          <div class="card-body">
+            <h3>{{ service.title }}</h3>
+            <p>{{ service.desc }}</p>
+
+            @if (activeIndex() === i) {
+              <ul class="features">
+                @for (feat of service.features; track feat) {
+                  <li><i class="fas fa-check-circle"></i> {{ feat }}</li>
+                }
+              </ul>
+            }
+          </div>
+          <div class="card-footer">
+            <span class="price">{{ service.price }}</span>
+            <button class="btn-link" (click)="$event.stopPropagation(); scrollToCita()">
+              Agendar <i class="fas fa-arrow-right"></i>
+            </button>
+          </div>
+          <div class="card-accent" [style.background]="service.color"></div>
+        </div>
+      }
+    </div>
+
+    <div class="services-cta">
+      <p>¿No encuentras lo que buscas? Contáctanos para más información.</p>
+      <button class="btn btn-primary" (click)="scrollToCita()">
+        <i class="fas fa-phone-alt"></i> Consulta Gratuita
+      </button>
+    </div>
+  </div>
+</section>

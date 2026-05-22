@@ -1,0 +1,34 @@
+<nav class="navbar" [class.scrolled]="scrolled()">
+  <div class="container nav-inner">
+    <a class="logo" (click)="scrollTo('#inicio')">
+      <i class="fas fa-tooth"></i>
+      <span>Dra. <strong>Ramírez</strong></span>
+    </a>
+
+    <ul class="nav-links" [class.open]="menuOpen()">
+      @for (link of navLinks; track link.href) {
+        <li>
+          <a (click)="scrollTo(link.href)">{{ link.label }}</a>
+        </li>
+      }
+      <li class="cta-mobile">
+        <a class="btn btn-primary" (click)="scrollTo('#cita')">
+          <i class="fas fa-calendar-check"></i> Agendar Cita
+        </a>
+      </li>
+    </ul>
+
+    <div class="nav-actions">
+      <a class="btn btn-primary desktop-cta" (click)="scrollTo('#cita')">
+        <i class="fas fa-calendar-check"></i> Agendar Cita
+      </a>
+      <button class="hamburger" [class.open]="menuOpen()" (click)="toggleMenu()" aria-label="Menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  @if (menuOpen()) {
+    <div class="overlay" (click)="closeMenu()"></div>
+  }
+</nav>

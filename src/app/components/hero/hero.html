@@ -1,0 +1,75 @@
+<section class="hero" id="inicio">
+  <div class="hero-bg">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+  </div>
+
+  <div class="container hero-inner">
+    <div class="hero-content fade-in-up">
+      @if (isFirstVisit) {
+        <span class="welcome-badge">
+          <i class="fas fa-star"></i> Bienvenido a nuestro consultorio
+        </span>
+      }
+      <h1>Tu sonrisa perfecta <em>comienza aquí</em></h1>
+      <p class="hero-desc">
+        Ofrecemos atención dental de excelencia con tecnología de vanguardia.
+        Comprometidos con tu salud bucal y tu confianza.
+      </p>
+
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-value">12+</span>
+          <span class="stat-label">Años de experiencia</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-value">3,500+</span>
+          <span class="stat-label">Pacientes felices</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-value">100%</span>
+          <span class="stat-label">Satisfacción</span>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <button class="btn btn-white" (click)="scrollToCita()">
+          <i class="fas fa-calendar-check"></i> Agendar Cita
+        </button>
+        <button class="btn btn-outline-white" (click)="scrollToServicios()">
+          <i class="fas fa-tooth"></i> Ver Servicios
+        </button>
+      </div>
+    </div>
+
+    <div class="hero-image fade-in-up delay-2">
+      <div class="image-frame">
+        <img
+          src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=600&h=700&fit=crop&crop=faces"
+          alt="Dra. Sofía Ramírez - Dentista"
+        />
+        <div class="floating-card card-1">
+          <i class="fas fa-shield-alt"></i>
+          <div>
+            <strong>Higiene certificada</strong>
+            <span>Instrumental esterilizado</span>
+          </div>
+        </div>
+        <div class="floating-card card-2">
+          <i class="fas fa-clock"></i>
+          <div>
+            <strong>Cita en 24h</strong>
+            <span>Respuesta inmediata</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <span></span>
+    <i class="fas fa-chevron-down"></i>
+  </div>
+</section>
